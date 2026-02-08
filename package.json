@@ -1,0 +1,31 @@
+{
+  "name": "chatwoot-sla-engine",
+  "version": "1.0.0",
+  "description": "SLA Timer & Escalation Engine for Chatwoot",
+  "private": true,
+  "workspaces": [
+    "api",
+    "dashboard",
+    "admin",
+    "worker"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:worker\" \"npm run dev:dashboard\" \"npm run dev:admin\"",
+    "dev:api": "npm run dev -w api",
+    "dev:worker": "npm run dev -w worker",
+    "dev:dashboard": "npm run dev -w dashboard",
+    "dev:admin": "npm run dev -w admin",
+    "build": "npm run build -w api && npm run build -w worker && npm run build -w dashboard && npm run build -w admin",
+    "start": "concurrently \"npm start -w api\" \"npm start -w worker\"",
+    "db:migrate": "npm run migrate -w api",
+    "db:seed": "npm run seed -w api",
+    "lint": "eslint . --ext .js,.ts,.tsx",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

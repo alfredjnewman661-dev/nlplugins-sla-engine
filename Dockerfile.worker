@@ -1,0 +1,28 @@
+# Build stage
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Install dependencies
+COPY worker/package*.json ./worker/
+COPY package*.json ./
+
+RUN npm install -w worker --only=production=false
+
+# Copy source and build
+COPY worker ./worker/
+RUN npm run build -w worker
+
+# Production stage
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install production dependencies
+COPY worker/package*.json ./
+RUN npm install --only=production
+
+# Copy built files
+COPY --from=builder /app/worker/dist ./dist
+
+CMD ["node", "dist/index.js"]

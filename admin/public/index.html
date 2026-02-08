@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SLA Engine - Admin</title>
+  <style>
+    :root {
+      --primary: #3B82F6;
+      --primary-dark: #2563EB;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --text: #1F2937;
+      --text-secondary: #6B7280;
+      --bg: #F9FAFB;
+      --card-bg: #FFFFFF;
+      --border: #E5E7EB;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab {
+      padding: 8px 16px;
+      background: none;
+      border: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .tab:hover {
+      background: var(--border);
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 13px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-help {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th,
+    .table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .table th {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 12px;
+    }
+
+    .badge-success {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .badge-warning {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .badge-danger {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .stat-value.success { color: var(--success); }
+    .stat-value.warning { color: var(--warning); }
+    .stat-value.danger { color: var(--danger); }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal {
+      background: var(--card-bg);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .hidden { display: none !important; }
+
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .toggle.active {
+      background: var(--primary);
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    .toggle.active::after {
+      transform: translateX(20px);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+      color: var(--text-secondary);
+    }
+
+    .empty-state-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      ⏱️ SLA Engine Admin
+    </div>
+    <div>
+      <select id="accountSelect" class="form-input" style="width: 200px;">
+        <option value="1">Account #1</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" data-tab="rules">SLA Rules</button>
+      <button class="tab" data-tab="business-hours">Business Hours</button>
+      <button class="tab" data-tab="metrics">Metrics</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </div>
+
+    <!-- SLA Rules Tab -->
+    <div id="rules-tab" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">SLA Rules</h2>
+          <button class="btn btn-primary" onclick="openRuleModal()">+ Add Rule</button>
+        </div>
+        <table class="table" id="rulesTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>First Response</th>
+              <th>Resolution</th>
+              <th>Conditions</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="rulesBody">
+            <!-- Rules will be loaded here -->
+          </tbody>
+        </table>
+        <div id="rulesEmpty" class="empty-state hidden">
+          <div class="empty-state-icon">📋</div>
+          <div>No SLA rules configured yet</div>
+          <button class="btn btn-primary" style="margin-top: 16px;" onclick="openRuleModal()">Create Your First Rule</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Business Hours Tab -->
+    <div id="business-hours-tab" class="tab-content hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Business Hours</h2>
+          <button class="btn btn-primary" onclick="openBusinessHoursModal()">+ Add Schedule</button>
+        </div>
+        <table class="table" id="businessHoursTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Timezone</th>
+              <th>Schedule</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="businessHoursBody">
+            <!-- Business hours will be loaded here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Metrics Tab -->
+    <div id="metrics-tab" class="tab-content hidden">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Conversations (7d)</div>
+          <div class="stat-value" id="totalConversations">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">SLA Met Rate</div>
+          <div class="stat-value success" id="slaMetRate">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">First Response Breached</div>
+          <div class="stat-value danger" id="frBreached">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Resolution Breached</div>
+          <div class="stat-value danger" id="resBreached">-</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Recent Breaches</h2>
+          <button class="btn btn-secondary" onclick="exportMetrics()">Export CSV</button>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Conversation</th>
+              <th>Type</th>
+              <th>Breached At</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="breachesBody">
+            <!-- Breaches will be loaded here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div id="settings-tab" class="tab-content hidden">
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom: 20px;">Chatwoot Configuration</h2>
+        <form id="chatwootConfigForm">
+          <div class="form-group">
+            <label class="form-label">Chatwoot API URL</label>
+            <input type="url" class="form-input" id="apiUrl" placeholder="https://app.chatwoot.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">API Access Token</label>
+            <input type="password" class="form-input" id="apiToken" placeholder="Your API token" required>
+            <div class="form-help">Get this from Chatwoot Settings → Account Settings → API Access Token</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Webhook Secret (Optional)</label>
+            <input type="text" class="form-input" id="webhookSecret" placeholder="Webhook secret for signature validation">
+          </div>
+          <button type="submit" class="btn btn-primary">Save Configuration</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom: 20px;">Webhook URL</h2>
+        <p style="margin-bottom: 12px; color: var(--text-secondary);">Configure this webhook in Chatwoot to receive events:</p>
+        <code style="display: block; padding: 12px; background: var(--bg); border-radius: 6px; font-size: 13px;" id="webhookUrl">
+          Loading...
+        </code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rule Modal -->
+  <div id="ruleModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="ruleModalTitle">Add SLA Rule</h3>
+        <button class="close-btn" onclick="closeRuleModal()">×</button>
+      </div>
+      <form id="ruleForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Rule Name</label>
+            <input type="text" class="form-input" id="ruleName" required placeholder="e.g., High Priority Support">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <input type="text" class="form-input" id="ruleDescription" placeholder="Optional description">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Response Time (minutes)</label>
+              <input type="number" class="form-input" id="firstResponseTime" required min="1" value="60">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Resolution Time (minutes)</label>
+              <input type="number" class="form-input" id="resolutionTime" required min="1" value="1440">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Warning Threshold (%)</label>
+              <input type="number" class="form-input" id="warningThreshold" min="1" max="99" value="75">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Priority</label>
+              <input type="number" class="form-input" id="rulePriority" min="0" value="0">
+              <div class="form-help">Higher priority rules are matched first</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Inbox IDs (comma-separated, leave empty for all)</label>
+            <input type="text" class="form-input" id="inboxIds" placeholder="1, 2, 3">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Labels (comma-separated, leave empty for all)</label>
+            <input type="text" class="form-input" id="labels" placeholder="urgent, vip">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Priorities (comma-separated)</label>
+            <input type="text" class="form-input" id="priorities" placeholder="urgent, high">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Business Hours</label>
+            <select class="form-input" id="businessHoursId">
+              <option value="">Use 24/7</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeRuleModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Rule</button>
+        </div>
+        <input type="hidden" id="ruleId">
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Configuration
+    const API_BASE_URL = window.location.origin.includes('localhost') 
+      ? 'http://localhost:3001' 
+      : window.location.origin;
+    let currentAccountId = 1;
+    let currentRuleId = null;
+
+    // Tab switching
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+        tab.classList.add('active');
+        document.getElementById(`${tab.dataset.tab}-tab`).classList.remove('hidden');
+        
+        if (tab.dataset.tab === 'metrics') loadMetrics();
+      });
+    });
+
+    // Load data
+    async function loadRules() {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/v1/sla-rules?accountId=${currentAccountId}`);
+        const { data } = await res.json();
+        
+        const tbody = document.getElementById('rulesBody');
+        const empty = document.getElementById('rulesEmpty');
+        
+        if (data.length === 0) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        
+        empty.classList.add('hidden');
+        tbody.innerHTML = data.map(rule => `
+          <tr>
+            <td><strong>${rule.name}</strong><br><small style="color: var(--text-secondary)">${rule.description || ''}</small></td>
+            <td>${rule.firstResponseTime}m</td>
+            <td>${rule.resolutionTime}m</td>
+            <td>
+              ${rule.inboxIds.length ? `Inboxes: ${rule.inboxIds.join(', ')}<br>` : ''}
+              ${rule.labels.length ? `Labels: ${rule.labels.join(', ')}<br>` : ''}
+              ${rule.priorities.length ? `Priorities: ${rule.priorities.join(', ')}` : ''}
+              ${!rule.inboxIds.length && !rule.labels.length && !rule.priorities.length ? 'All conversations' : ''}
+            </td>
+            <td><span class="badge ${rule.enabled ? 'badge-success' : 'badge-warning'}">${rule.enabled ? 'Active' : 'Disabled'}</span></td>
+            <td>
+              <button class="btn btn-sm btn-secondary" onclick="editRule('${rule.id}')">Edit</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteRule('${rule.id}')">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (error) {
+        console.error('Failed to load rules:', error);
+      }
+    }
+
+    async function loadBusinessHours() {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/v1/business-hours?accountId=${currentAccountId}`);
+        const { data } = await res.json();
+        
+        // Update business hours select in rule form
+        const select = document.getElementById('businessHoursId');
+        select.innerHTML = '<option value="">Use 24/7</option>' + 
+          data.map(bh => `<option value="${bh.id}">${bh.name} (${bh.timezone})</option>`).join('');
+        
+        // Update table
+        const tbody = document.getElementById('businessHoursBody');
+        tbody.innerHTML = data.map(bh => {
+          const schedule = Object.entries(bh.schedule)
+            .filter(([_, v]) => v)
+            .map(([day, v]) => `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][day]}: ${v.start}-${v.end}`)
+            .join(', ');
+          return `
+            <tr>
+              <td>${bh.name}</td>
+              <td>${bh.timezone}</td>
+              <td><small>${schedule || 'Not configured'}</small></td>
+              <td>
+                <button class="btn btn-sm btn-secondary" onclick="editBusinessHours('${bh.id}')">Edit</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteBusinessHours('${bh.id}')">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (error) {
+        console.error('Failed to load business hours:', error);
+      }
+    }
+
+    async function loadMetrics() {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/v1/metrics/summary?accountId=${currentAccountId}&period=week`);
+        const { data } = await res.json();
+        
+        document.getElementById('totalConversations').textContent = data.totalConversations;
+        document.getElementById('slaMetRate').textContent = data.slaMetPercentage + '%';
+        document.getElementById('frBreached').textContent = data.firstResponse.breached;
+        document.getElementById('resBreached').textContent = data.resolution.breached;
+        
+        // Load breaches
+        const breachRes = await fetch(`${API_BASE_URL}/api/v1/conversations/breached?accountId=${currentAccountId}`);
+        const { data: breaches } = await breachRes.json();
+        
+        const tbody = document.getElementById('breachesBody');
+        tbody.innerHTML = breaches.slice(0, 10).map(b => `
+          <tr>
+            <td>#${b.conversation_id}</td>
+            <td>${b.first_response_breached ? 'First Response' : 'Resolution'}</td>
+            <td>${new Date(b.updated_at).toLocaleString()}</td>
+            <td><span class="badge badge-danger">Breached</span></td>
+          </tr>
+        `).join('') || '<tr><td colspan="4" style="text-align: center; color: var(--text-secondary)">No breaches found</td></tr>';
+      } catch (error) {
+        console.error('Failed to load metrics:', error);
+      }
+    }
+
+    // Rule Modal
+    function openRuleModal(rule = null) {
+      currentRuleId = rule?.id || null;
+      document.getElementById('ruleModalTitle').textContent = rule ? 'Edit SLA Rule' : 'Add SLA Rule';
+      document.getElementById('ruleName').value = rule?.name || '';
+      document.getElementById('ruleDescription').value = rule?.description || '';
+      document.getElementById('firstResponseTime').value = rule?.firstResponseTime || 60;
+      document.getElementById('resolutionTime').value = rule?.resolutionTime || 1440;
+      document.getElementById('warningThreshold').value = rule?.warningThreshold || 75;
+      document.getElementById('rulePriority').value = rule?.priority || 0;
+      document.getElementById('inboxIds').value = rule?.inboxIds?.join(', ') || '';
+      document.getElementById('labels').value = rule?.labels?.join(', ') || '';
+      document.getElementById('priorities').value = rule?.priorities?.join(', ') || '';
+      document.getElementById('businessHoursId').value = rule?.businessHoursId || '';
+      document.getElementById('ruleId').value = rule?.id || '';
+      document.getElementById('ruleModal').classList.remove('hidden');
+    }
+
+    function closeRuleModal() {
+      document.getElementById('ruleModal').classList.add('hidden');
+      currentRuleId = null;
+    }
+
+    async function editRule(id) {
+      const res = await fetch(`${API_BASE_URL}/api/v1/sla-rules/${id}`);
+      const { data } = await res.json();
+      openRuleModal(data);
+    }
+
+    async function deleteRule(id) {
+      if (!confirm('Are you sure you want to delete this rule?')) return;
+      await fetch(`${API_BASE_URL}/api/v1/sla-rules/${id}`, { method: 'DELETE' });
+      loadRules();
+    }
+
+    // Form submissions
+    document.getElementById('ruleForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const data = {
+        name: document.getElementById('ruleName').value,
+        description: document.getElementById('ruleDescription').value,
+        accountId: currentAccountId,
+        firstResponseTime: parseInt(document.getElementById('firstResponseTime').value),
+        resolutionTime: parseInt(document.getElementById('resolutionTime').value),
+        warningThreshold: parseInt(document.getElementById('warningThreshold').value),
+        priority: parseInt(document.getElementById('rulePriority').value),
+        inboxIds: document.getElementById('inboxIds').value.split(',').map(s => parseInt(s.trim())).filter(n => !isNaN(n)),
+        labels: document.getElementById('labels').value.split(',').map(s => s.trim()).filter(s => s),
+        priorities: document.getElementById('priorities').value.split(',').map(s => s.trim()).filter(s => s),
+        useBusinessHours: !!document.getElementById('businessHoursId').value,
+        businessHoursId: document.getElementById('businessHoursId').value || undefined,
+        enabled: true
+      };
+      
+      const id = document.getElementById('ruleId').value;
+      const method = id ? 'PUT' : 'POST';
+      const url = id ? `${API_BASE_URL}/api/v1/sla-rules/${id}` : `${API_BASE_URL}/api/v1/sla-rules`;
+      
+      await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      
+      closeRuleModal();
+      loadRules();
+    });
+
+    document.getElementById('chatwootConfigForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      await fetch(`${API_BASE_URL}/api/v1/escalations/chatwoot-config`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          accountId: currentAccountId,
+          apiUrl: document.getElementById('apiUrl').value,
+          apiToken: document.getElementById('apiToken').value,
+          webhookSecret: document.getElementById('webhookSecret').value
+        })
+      });
+      
+      alert('Configuration saved!');
+    });
+
+    function exportMetrics() {
+      window.open(`${API_BASE_URL}/api/v1/metrics/export?accountId=${currentAccountId}&format=csv&period=week`);
+    }
+
+    // Initialize
+    document.getElementById('webhookUrl').textContent = `${API_BASE_URL}/webhooks/chatwoot`;
+    loadRules();
+    loadBusinessHours();
+  </script>
+</body>
+</html>
