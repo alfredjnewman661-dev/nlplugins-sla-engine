@@ -1,3 +1,9 @@
+> **💰 [$39 — Buy Now](https://nlplugins.lemonsqueezy.com/checkout/buy/ed14cb14-a45d-4e99-b61f-ecc57bd34092)** | **[Learn More](https://nlplugins.com/plugins/sla-timer-escalation.html)** | **[All NL Plugins](https://nlplugins.com)**
+> 
+> One-time purchase · Source code included · 14-day money-back guarantee · [Terms](https://nlplugins.com/terms.html)
+
+---
+
 # Chatwoot SLA Timer & Escalation Engine
 
 A comprehensive SLA (Service Level Agreement) management system for Chatwoot that provides real-time timer tracking, automated escalations, and detailed reporting.
